@@ -1,5 +1,13 @@
 Welcome to the KafkaConnect wiki!
 
+0. Schema-Registry & Avro 적용
+
+```bash
+vi registry_start.sh
+$CONFLUENT_HOME/bin/schema-registry-start $CONFLUENT_HOME/etc/schema-registry/schema-registry.properties
+```
+
+
 1. Debuzium CDC Source Connector for MSSQL-Server
 - mssql_cdc_source_01.json
 ```
