@@ -1,10 +1,10 @@
 Welcome to the KafkaConnect wiki!
 
 1. Debuzium CDC Source Connector for MSSQL-Server
-- mssql_cdc_oc_source_01.json
+- mssql_cdc_source_01.json
 ```
 {
-    "name": "mssql_cdc_oc_source_01",
+    "name": "mssql_cdc_source_01",
     "config": {
         "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
         "tasks.max": 1,
@@ -38,10 +38,10 @@ Welcome to the KafkaConnect wiki!
 
 2. JDBC Sink Connector for MSSQL-Server
 
-2-1. mssql_jdbc_oc_sink_adm_alrm_msg_01.json
+2-1. mssql_jdbc_sink_adm_alrm_msg_01.json
 ```
 {
-    "name": "mssql_jdbc_oc_sink_adm_alrm_msg_01",
+    "name": "mssql_jdbc_sink_adm_alrm_msg_01",
     "config": {
         "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
         "tasks.max": 1,
@@ -70,10 +70,10 @@ Welcome to the KafkaConnect wiki!
 ```
 
 
-2-2. mssql_jdbc_oc_sink_adm_alrm_msg_hst_01.json
+2-2. mssql_jdbc_sink_adm_alrm_msg_hst_01.json
 ```
 {
-    "name": "mssql_jdbc_oc_sink_adm_alrm_msg_hst_01",
+    "name": "mssql_jdbc_sink_adm_alrm_msg_hst_01",
     "config": {
         "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
         "tasks.max": 1,
@@ -104,10 +104,10 @@ Welcome to the KafkaConnect wiki!
 
 
 
-2-3. mssql_jdbc_oc_sink_adm_alrm_result_01.json
+2-3. mssql_jdbc_sink_adm_alrm_result_01.json
 ```
 {
-    "name": "mssql_jdbc_oc_sink_adm_alrm_result_01",
+    "name": "mssql_jdbc_sink_adm_alrm_result_01",
     "config": {
         "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
         "tasks.max": 1,
@@ -136,10 +136,10 @@ Welcome to the KafkaConnect wiki!
 ```
 
 
-2-4. mssql_jdbc_oc_sink_adm_trgter_alrm_msg_01.json
+2-4. mssql_jdbc_sink_adm_trgter_alrm_msg_01.json
 ```
 {
-    "name": "mssql_jdbc_oc_sink_adm_trgter_alrm_msg_01",
+    "name": "mssql_jdbc_sink_adm_trgter_alrm_msg_01",
     "config": {
         "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
         "tasks.max": 1,
