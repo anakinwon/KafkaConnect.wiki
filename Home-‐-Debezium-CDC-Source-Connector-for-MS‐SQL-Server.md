@@ -37,7 +37,8 @@ Welcome to the KafkaConnect wiki!
 
 
 2. JDBC Sink Connector for MSSQL-Server
-- mssql_jdbc_oc_sink_adm_alrm_msg_01.json
+
+2-1. mssql_jdbc_oc_sink_adm_alrm_msg_01.json
 ```
 {
     "name": "mssql_jdbc_oc_sink_adm_alrm_msg_01",
@@ -49,10 +50,10 @@ Welcome to the KafkaConnect wiki!
         "connection.password": "SQL_server",
         "insert.mode": "upsert",
         "delete.enabled":  true,
-        "topics": "kdnavien.dbo.TOPIC_NAME",
-        "table.name.format": "TABLE_NAME",
-        "pk.fields": "PK_COLOMN",
-        "fields.whitelist": "COL1, COL2,COL3",
+        "topics": "kdnavien.dbo.ADM_ALRM_MSG",
+        "table.name.format": "ADM_ALRM_MSG",
+        "pk.fields": "ALRM_NO",
+        "fields.whitelist": "ALRM_NO,ALRM_KNCD,MSG_TMPLAT_USE_YN,MSG_TMPLAT_NO,ALRM_SJ_NM,ALRM_CTNTS,ALRM_CYCL_NO,IMDTL_SNDNG_YN,ALRM_TST_YN,BLK_CNT,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
         "pk.mode": "record_key",
         "auto.create": false,
         "auto.evolve": false,
@@ -60,11 +61,108 @@ Welcome to the KafkaConnect wiki!
         "db.timezone": "Asia/Seoul",
         "transforms": "convertTS",
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
-        "transforms.convertTS.field": "CREAT_DTM",
+        "transforms.convertTS.field": "order_datetime",
         "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
         "transforms.convertTS.target.type": "Timestamp"
     }
 }
+
 ```
 
 
+2-2. mssql_jdbc_oc_sink_adm_alrm_msg_hst_01.json
+```
+{
+    "name": "mssql_jdbc_oc_sink_adm_alrm_msg_hst_01",
+    "config": {
+        "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
+        "tasks.max": 1,
+        "connection.url": "jdbc:sqlserver://192.168.56.101;Trusted_connection=yes;databaseName=TestDB",
+        "connection.user": "sa",
+        "connection.password": "SQL_server",
+        "insert.mode": "upsert",
+        "delete.enabled":  true,
+        "topics": "kdnavien.dbo.ADM_ALRM_MSG_HST",
+        "table.name.format": "ADM_ALRM_MSG_HST",
+        "pk.fields": "ALRM_NO,USR_NO,ALRM_SNDNG_DTM",
+        "fields.whitelist": "ALRM_NO,USR_NO,ALRM_SNDNG_DTM,ALRM_SJ_NM,ALRM_CTNTS,ALRM_SNDNG_YN,SNDNG_ERR_NO,SNDNG_ERR_CTNTS,DVC_ID,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
+        "pk.mode": "record_key",
+        "auto.create": false,
+        "auto.evolve": false,
+        "max.retries": 3,
+        "db.timezone": "Asia/Seoul",
+        "transforms": "convertTS",
+        "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+        "transforms.convertTS.field": "order_datetime",
+        "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "transforms.convertTS.target.type": "Timestamp"
+    }
+}
+
+```
+
+
+
+
+2-3. mssql_jdbc_oc_sink_adm_alrm_result_01.json
+```
+{
+    "name": "mssql_jdbc_oc_sink_adm_alrm_result_01",
+    "config": {
+        "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
+        "tasks.max": 1,
+        "connection.url": "jdbc:sqlserver://192.168.56.101;Trusted_connection=yes;databaseName=TestDB",
+        "connection.user": "sa",
+        "connection.password": "SQL_server",
+        "insert.mode": "upsert",
+        "delete.enabled":  true,
+        "topics": "kdnavien.dbo.ADM_ALRM_RESULT",
+        "table.name.format": "ADM_ALRM_RESULT",
+        "pk.fields": "ALRM_NO",
+        "fields.whitelist": "ALRM_NO,END_YN,ALRM_BGN_DTM,ALRM_END_DTM,TRNSMIS_SUCCES_CNT,TRNSMIS_FAILR_CNT,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
+        "pk.mode": "record_key",
+        "auto.create": false,
+        "auto.evolve": false,
+        "max.retries": 3,
+        "db.timezone": "Asia/Seoul",
+        "transforms": "convertTS",
+        "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+        "transforms.convertTS.field": "order_datetime",
+        "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "transforms.convertTS.target.type": "Timestamp"
+    }
+}
+
+```
+
+
+2-4. mssql_jdbc_oc_sink_adm_trgter_alrm_msg_01.json
+```
+{
+    "name": "mssql_jdbc_oc_sink_adm_trgter_alrm_msg_01",
+    "config": {
+        "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
+        "tasks.max": 1,
+        "connection.url": "jdbc:sqlserver://192.168.56.101;Trusted_connection=yes;databaseName=TestDB",
+        "connection.user": "sa",
+        "connection.password": "SQL_server",
+        "insert.mode": "upsert",
+        "delete.enabled":  true,
+        "topics": "kdnavien.dbo.ADM_TRGTER_ALRM_MSG",
+        "table.name.format": "ADM_TRGTER_ALRM_MSG",
+        "pk.fields": "ALRM_NO,USR_NO",
+        "fields.whitelist": "ALRM_NO,USR_NO,ALRM_CTNTS,SNDNG_TGT_YN,SUCCES_ERR_TPCD,DVC_ID,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
+        "pk.mode": "record_key",
+        "auto.create": false,
+        "auto.evolve": false,
+        "max.retries": 3,
+        "db.timezone": "Asia/Seoul",
+        "transforms": "convertTS",
+        "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+        "transforms.convertTS.field": "order_datetime",
+        "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "transforms.convertTS.target.type": "Timestamp"
+    }
+}
+
+```
