@@ -17,10 +17,10 @@ $CONFLUENT_HOME/bin/schema-registry-start $CONFLUENT_HOME/etc/schema-registry/sc
     "config": {
         "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
         "tasks.max": 1,
-        "database.hostname": "nahu-krc-dev-sqlmi-db01.ca0ba9701475.database.windows.net",
+        "database.hostname": "ca0ba9701475.database.windows.net",
         "database.port": "1433",
-        "database.user": "naviend",
-        "database.password": "kdnahuQaz12#wsx!@",
+        "database.user": "**********",
+        "database.password": "**********",
         "database.dbname": "db_adm",
         "table.include.list": "dbo.ADM_ALRM_MSG,dbo.ADM_ALRM_MSG_HST,dbo.ADM_ALRM_MSG_TMPLAT,dbo.ADM_ALRM_RESULT,dbo.ADM_TRGTER_ALRM_MSG",
         "database.server.name": "kdnavien",
