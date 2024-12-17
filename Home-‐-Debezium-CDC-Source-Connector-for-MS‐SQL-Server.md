@@ -1,9 +1,9 @@
 Welcome to the KafkaConnect wiki!
 
 0. Schema-Registry & Avro 적용
-
+   - Schema-Registry 는 connect 보다 먼저 실행할 것,
 ```bash
-vi registry_start.sh
+vi 04.SCM.sh
 $CONFLUENT_HOME/bin/schema-registry-start $CONFLUENT_HOME/etc/schema-registry/schema-registry.properties
 ```
 
