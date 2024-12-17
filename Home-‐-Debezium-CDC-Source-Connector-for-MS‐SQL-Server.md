@@ -4,7 +4,7 @@ Welcome to the KafkaConnect wiki!
 - mssql_cdc_source_01.json
 ```
 {
-    "name": "mssql_cdc_source_01",
+    "name": "mssql_cdc_oc_source_01",
     "config": {
         "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
         "tasks.max": 1,
@@ -18,17 +18,20 @@ Welcome to the KafkaConnect wiki!
         "database.history.kafka.bootstrap.servers": "192.168.56.101:9092",
         "database.history.kafka.topic": "schema-changes.topic.name",
 
-        "transforms": "unwrap",
-        "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
-        "transforms.unwrap.drop.tombstones": false,
-        "transforms.unwrap.delete.handling.mode": "rewrite",
-        "transforms.unwrap.add.fields": "source.name",
-        "transforms.unwrap.add.fields.prefix": "",
+        "database.allowPublicKeyRetrieval": "true",
 
         "time.precision.mode": "connect",
-        "database.connectionTimezone": "Asia/Seoul",
+        "database.connectionTimeZone": "Asia/Seoul",
 
-        "transforms": "unwrap",
+        "database.allowPublicKeyRetrieval": "true",
+
+        "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+        "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+
+        "transforms": "rename_topic, unwrap",
+        "transforms.rename_topic.type": "org.apache.kafka.connect.transforms.RegexRouter",
+        "transforms.rename_topic.regex": "(.*)\\.(.*)\\.(.*)",
+        "transforms.rename_topic.replacement": "$1_$2_$3",
         "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
         "transforms.unwrap.drop.tombstones": "false"
     }
@@ -50,7 +53,7 @@ Welcome to the KafkaConnect wiki!
         "connection.password": "SQL_server",
         "insert.mode": "upsert",
         "delete.enabled":  true,
-        "topics": "kdnavien.dbo.ADM_ALRM_MSG",
+        "topics": "kdnavien_dbo_ADM_ALRM_MSG",
         "table.name.format": "ADM_ALRM_MSG",
         "pk.fields": "ALRM_NO",
         "fields.whitelist": "ALRM_NO,ALRM_KNCD,MSG_TMPLAT_USE_YN,MSG_TMPLAT_NO,ALRM_SJ_NM,ALRM_CTNTS,ALRM_CYCL_NO,IMDTL_SNDNG_YN,ALRM_TST_YN,BLK_CNT,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
@@ -82,7 +85,7 @@ Welcome to the KafkaConnect wiki!
         "connection.password": "SQL_server",
         "insert.mode": "upsert",
         "delete.enabled":  true,
-        "topics": "kdnavien.dbo.ADM_ALRM_MSG_HST",
+        "topics": "kdnavien_dbo_ADM_ALRM_MSG_HST",
         "table.name.format": "ADM_ALRM_MSG_HST",
         "pk.fields": "ALRM_NO,USR_NO,ALRM_SNDNG_DTM",
         "fields.whitelist": "ALRM_NO,USR_NO,ALRM_SNDNG_DTM,ALRM_SJ_NM,ALRM_CTNTS,ALRM_SNDNG_YN,SNDNG_ERR_NO,SNDNG_ERR_CTNTS,DVC_ID,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
@@ -116,7 +119,7 @@ Welcome to the KafkaConnect wiki!
         "connection.password": "SQL_server",
         "insert.mode": "upsert",
         "delete.enabled":  true,
-        "topics": "kdnavien.dbo.ADM_ALRM_RESULT",
+        "topics": "kdnavien_dbo_ADM_ALRM_RESULT",
         "table.name.format": "ADM_ALRM_RESULT",
         "pk.fields": "ALRM_NO",
         "fields.whitelist": "ALRM_NO,END_YN,ALRM_BGN_DTM,ALRM_END_DTM,TRNSMIS_SUCCES_CNT,TRNSMIS_FAILR_CNT,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
@@ -148,7 +151,7 @@ Welcome to the KafkaConnect wiki!
         "connection.password": "SQL_server",
         "insert.mode": "upsert",
         "delete.enabled":  true,
-        "topics": "kdnavien.dbo.ADM_TRGTER_ALRM_MSG",
+        "topics": "kdnavien_dbo_ADM_TRGTER_ALRM_MSG",
         "table.name.format": "ADM_TRGTER_ALRM_MSG",
         "pk.fields": "ALRM_NO,USR_NO",
         "fields.whitelist": "ALRM_NO,USR_NO,ALRM_CTNTS,SNDNG_TGT_YN,SUCCES_ERR_TPCD,DVC_ID,CRTR_ID,CREAT_DTM,UPUSR_ID,UPDT_DTM",
