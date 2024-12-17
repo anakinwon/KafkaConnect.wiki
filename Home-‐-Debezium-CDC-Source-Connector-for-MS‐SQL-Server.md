@@ -23,6 +23,11 @@ Welcome to the KafkaConnect wiki!
         "time.precision.mode": "connect",
         "database.connectionTimeZone": "Asia/Seoul",
 
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081",
+
         "database.allowPublicKeyRetrieval": "true",
 
         "key.converter": "org.apache.kafka.connect.json.JsonConverter",
@@ -66,7 +71,11 @@ Welcome to the KafkaConnect wiki!
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
         "transforms.convertTS.field": "order_datetime",
         "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
-        "transforms.convertTS.target.type": "Timestamp"
+        "transforms.convertTS.target.type": "Timestamp",
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081"
     }
 }
 
@@ -98,7 +107,11 @@ Welcome to the KafkaConnect wiki!
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
         "transforms.convertTS.field": "order_datetime",
         "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
-        "transforms.convertTS.target.type": "Timestamp"
+        "transforms.convertTS.target.type": "Timestamp",
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081"
     }
 }
 
@@ -132,7 +145,11 @@ Welcome to the KafkaConnect wiki!
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
         "transforms.convertTS.field": "order_datetime",
         "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
-        "transforms.convertTS.target.type": "Timestamp"
+        "transforms.convertTS.target.type": "Timestamp",
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081"
     }
 }
 
@@ -164,7 +181,11 @@ Welcome to the KafkaConnect wiki!
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
         "transforms.convertTS.field": "order_datetime",
         "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
-        "transforms.convertTS.target.type": "Timestamp"
+        "transforms.convertTS.target.type": "Timestamp",
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081"
     }
 }
 
