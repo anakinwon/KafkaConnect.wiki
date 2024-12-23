@@ -65,3 +65,41 @@ EXEC sys.sp_cdc_help_change_data_capture;
 
 
 ```
+
+
+
+- mssql_jdbc_oc_sink_order_items_sink_01.json
+``` sql
+{
+    "name": "mssql_jdbc_oc_sink_order_items_sink_01",
+    "config": {
+        "connector.class":  "io.confluent.connect.jdbc.JdbcSinkConnector",
+        "tasks.max": 1,
+        "connection.url": "jdbc:sqlserver://192.168.56.101;Trusted_connection=yes;databaseName=oc_sink",
+        "connection.user": "sa",
+        "connection.password": "SQL_server",
+        "insert.mode": "upsert",
+        "delete.enabled":  true,
+        "topics": "oc_dbo_order_items",
+        "table.name.format": "order_items_sink",
+        "pk.fields": "order_id,line_item_id",
+        "fields.whitelist": "order_id,line_item_id,product_id,unit_price,quantity",
+        "pk.mode": "record_key",
+        "auto.create": false,
+        "auto.evolve": false,
+        "max.retries": 3,
+        "db.timezone": "Asia/Seoul",
+        "transforms": "convertTS",
+        "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
+        "transforms.convertTS.field": "CREAT_DTM,UPDT_DTM",
+        "transforms.convertTS.format": "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "transforms.convertTS.target.type": "Timestamp",
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081"
+    }
+}
+
+```
+
