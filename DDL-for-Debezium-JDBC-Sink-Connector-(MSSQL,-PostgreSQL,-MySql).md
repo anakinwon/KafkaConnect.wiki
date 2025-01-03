@@ -1,7 +1,4 @@
-# [CREATE TABLE for MSSQL]
-
-
-## <원본 스키마(Source Schema)>
+# <원본 스키마(Source Schema)>
 ```
 use oc;
 
@@ -44,8 +41,9 @@ CREATE TABLE dbo.order_items (
 
 
 
+# <타겟 스키마(Sink Schema)>
 
-## <타겟 스키마(Sink Schema)>
+## [CREATE TABLE for MSSQL]
 ```
 use oc_sink;
 
@@ -116,7 +114,7 @@ select 'mssql-order_items' as tname, count(*) from oc.dbo.order_items;
 
 
 
-# [CREATE TABLE for PostgreSQL]
+## [CREATE TABLE for PostgreSQL]
 
 ```
 
@@ -181,7 +179,7 @@ select * from order_items_sink;
 
 
 
-# [CREATE TABLE for MySql]
+## [CREATE TABLE for MySql]
 
 ```
 use oc_sink;
