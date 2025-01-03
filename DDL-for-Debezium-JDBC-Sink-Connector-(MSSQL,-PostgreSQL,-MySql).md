@@ -1,5 +1,51 @@
 # [CREATE TABLE for MSSQL]
 
+
+## <원본 스키마(Source Schema)>
+```
+use oc;
+
+DROP TABLE oc.dbo.customers ;
+DROP TABLE oc.dbo.products ;
+DROP TABLE oc.dbo.orders ;
+DROP TABLE oc.dbo.order_items ;
+
+CREATE TABLE dbo.customers (
+	customer_id int NOT NULL PRIMARY KEY,
+	email_address varchar(255) NOT NULL,
+	full_name varchar(255) NOT NULL
+);
+
+CREATE TABLE dbo.products (
+	product_id int NOT NULL PRIMARY KEY,
+	product_name varchar(100) NULL,
+	product_category varchar(200) NULL,
+	unit_price numeric NULL
+);
+
+CREATE TABLE dbo.orders (
+	order_id int NOT NULL PRIMARY KEY,
+	order_datetime datetime NOT NULL,
+	customer_id int NOT NULL,
+	order_status varchar(10) NOT NULL,
+	store_id int NOT NULL
+) ;
+
+CREATE TABLE dbo.order_items (
+	order_id int NOT NULL,
+	line_item_id int NOT NULL,
+	product_id int NOT NULL,
+	unit_price numeric(10, 2) NOT NULL,
+	quantity int NOT NULL,
+	primary key (order_id, line_item_id)
+);
+
+```
+
+
+
+
+## <타겟 스키마(Sink Schema)>
 ```
 use oc_sink;
 
