@@ -41,6 +41,58 @@ CREATE TABLE dbo.order_items (
 
 
 
+## [원본데이터 생성 프로시저]
+```
+CREATE procedure CONNECT_DML_TEST_01(  
+    @max_id INT 
+  , @repeat_cnt INT
+  , @upd_mod INT
+)
+AS 
+BEGIN
+  DECLARE @customer_idx INT;
+  DECLARE @product_idx INT;
+  DECLARE @order_idx INT;
+ 
+  DECLARE @iter_idx INT;
+  
+  SET @iter_idx = 1; 
+
+  WHILE @iter_idx     <=  @repeat_cnt 
+  BEGIN
+    SET @customer_idx  = @max_id + @iter_idx;
+    SET @order_idx     = @max_id + @iter_idx;
+    SET @product_idx   = @max_id + @iter_idx;
+    
+    insert into customers values (@customer_idx, concat('testuser_', @customer_idx) , concat('testuser_', @customer_idx));
+    insert into products values (@product_idx, concat('testproduct_', @product_idx) , concat('testcat_', @product_idx), 100* @iter_idx/@upd_mod);
+    insert into orders values (@order_idx, getdate(), @customer_idx, 'delivered', 1);                   
+    insert into order_items values (@order_idx, (@iter_idx%@upd_mod)+1,  (@iter_idx%@upd_mod)+1, 100* @iter_idx/@upd_mod, 1); 
+
+   /*
+    if ((@upd_mod > 0) and ((@iter_idx%@upd_mod) = 0)) 
+    begin
+       update customers set full_name = concat('updateduser_', @customer_idx) where customer_id = @customer_idx;
+       update products set product_name = concat('updproduct_', @product_idx) where product_id  = @product_idx;
+       update orders set  order_status = 'updated' where order_id = @order_idx;
+       update order_items set quantity = 2 where order_id = @order_idx;
+       
+       delete from customers where customer_id = @customer_idx -1;
+       delete from products where product_id = @product_idx - 1;
+       delete from orders where order_id = @order_idx - 1;
+       delete from order_items where order_id = @order_idx - 1;
+ 
+    end;
+    */
+
+    SET @iter_idx = @iter_idx + 1;
+  END;
+END;
+
+```
+
+
+
 # <타겟 스키마(Sink Schema)>
 
 ## [CREATE TABLE for MSSQL]
