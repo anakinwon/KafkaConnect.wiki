@@ -1,7 +1,7 @@
 # [PostgreSQL]
 
 ## <CDC-Source Connector>
-- 
+### 1. postgresql_cdc_source_oc.json
 ```
 {
     "name": "postgresql_cdc_source_oc",
@@ -47,7 +47,7 @@
 
 
 ## <JDBC-Sink Connector>
-### - 1. postgres_jdbc_oc_sink_customers_01.json
+### 1. postgres_jdbc_oc_sink_customers_01.json
 ```
 {
     "name": "postgres_jdbc_oc_sink_customers_01",
@@ -85,7 +85,7 @@
 
 ```
 
-### - 2.  postgres_jdbc_oc_sink_orders_01.json
+### 2. postgres_jdbc_oc_sink_orders_01.json
 ```
 
     "name": "postgres_jdbc_oc_sink_orders_01",
@@ -124,7 +124,7 @@
 ```
 
 
-### - 3.  postgres_jdbc_oc_sink_order_items_01.json
+### 3. postgres_jdbc_oc_sink_order_items_01.json
 ```
 {
     "name": "postgres_jdbc_oc_sink_order_items_01",
@@ -163,7 +163,7 @@
 ```
 
 
-### - 4.  postgres_jdbc_oc_sink_products_01.json
+### 4. postgres_jdbc_oc_sink_products_01.json
 ```
 {
     "name": "postgres_jdbc_oc_sink_products_01",
