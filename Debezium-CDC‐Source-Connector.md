@@ -41,7 +41,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
     "database.allowPublicKeyRetrieval": "true",
 
     "time.precision.mode": "connect",
-    "database.connectionTimeZone": "Asia/Seoul",
+    "database.connectionTimeZone": "UTC",
 
     "database.allowPublicKeyRetrieval": "true",
 
@@ -88,7 +88,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
     "auto.create": false,
     "auto.evolve": false,
     "max.retries": 3,
-    "db.timezone": "Asia/Seoul",
+    "db.timezone": "UTC",
     "transforms": "convertTS",
     "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
     "transforms.convertTS.field": "order_datetime",
@@ -122,7 +122,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.create": false,
         "auto.evolve": false,
         "max.retries": 3,
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
         "transforms.convertTS.field": "CREAT_DTM,UPDT_DTM",
@@ -156,7 +156,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
     "auto.create": false,
     "auto.evolve": false,
     "max.retries": 3,
-    "db.timezone": "Asia/Seoul",
+    "db.timezone": "UTC",
     "transforms": "convertTS",
     "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
     "transforms.convertTS.field": "order_datetime",
@@ -191,7 +191,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
     "auto.create": false,
     "auto.evolve": false,
     "max.retries": 3,
-    "db.timezone": "Asia/Seoul",
+    "db.timezone": "UTC",
     "transforms": "convertTS",
     "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
     "transforms.convertTS.field": "order_datetime",
@@ -231,7 +231,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -268,7 +268,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -305,7 +305,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -342,7 +342,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -385,7 +385,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -424,7 +424,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -461,7 +461,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -498,7 +498,7 @@ RG mssql_jdbc_oc_sink_products_sink_01.json
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
