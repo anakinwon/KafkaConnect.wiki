@@ -27,7 +27,7 @@
         "database.allowPublicKeyRetrieval": "true",
 
         "time.precision.mode": "connect",
-        "database.connectionTimeZone": "Asia/Seoul",
+        "database.connectionTimeZone": "UTC",
 
         "key.converter": "io.confluent.connect.avro.AvroConverter",
         "value.converter": "io.confluent.connect.avro.AvroConverter",
@@ -107,7 +107,7 @@
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
@@ -146,7 +146,7 @@
         "auto.evolve": false,
         "max.retries": 3,
 
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
 
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
