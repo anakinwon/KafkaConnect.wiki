@@ -88,7 +88,7 @@ EXEC sys.sp_cdc_help_change_data_capture;
         "auto.create": false,
         "auto.evolve": false,
         "max.retries": 3,
-        "db.timezone": "Asia/Seoul",
+        "db.timezone": "UTC",
         "transforms": "convertTS",
         "transforms.convertTS.type": "org.apache.kafka.connect.transforms.TimestampConverter$Value",
         "transforms.convertTS.field": "CREAT_DTM,UPDT_DTM",
