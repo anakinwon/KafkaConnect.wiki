@@ -212,7 +212,7 @@ drwxrwxr-x  2 anakin anakin 4096  1월  8 09:41 pg01_public_products-0/
 
 ## <DDL for PostgreSQL>
 
-### 1. oc
+### 1. CREATE TABLE for oc
 ```
 \connect oc;
 
@@ -288,7 +288,7 @@ select * from order_items;
 ```
 
 
-### 2. oc_sink
+### 2. CREATE TABLE for oc_sink
 ```
 \connect oc_sink;
 
