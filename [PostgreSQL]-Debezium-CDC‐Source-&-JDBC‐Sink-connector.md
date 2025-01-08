@@ -44,6 +44,53 @@
 }
 ```
 
+
+### 1. postgresql_cdc_source_oc_all_tables.json
+```
+{
+    "name": "postgresql_cdc_source_oc",
+    "config": {
+        "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+        "tasks.max": "1",
+        "database.hostname": "localhost",
+        "database.port": "5432",
+        "database.user": "connect_dev",
+        "database.password": "connect_dev",
+
+        "database.dbname": "oc",
+        "database.server.name": "pg02",
+
+        "plugin.name": "pgoutput",
+        "slot.name": "debezium_01",
+        "publication.name": "pub_filtered",
+        "publication.autocreate.mode": "all_tables", 
+
+        "schema.include_list": "public",
+        "table.include.list": "public.customerspublic.orders",
+        "database.history.kafka.bootstrap.servers": "localhost:9092",
+        "database.history.kafka.topic": "schema-changes.postgresql.oc",
+
+        "database.allowPublicKeyRetrieval": "true",
+
+        "time.precision.mode": "connect",
+        "database.connectionTimeZone": "UTC",
+
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://localhost:8081",
+        "value.converter.schema.registry.url": "http://localhost:8081",
+
+        "transforms": "rename_topic, unwrap",
+        "transforms.rename_topic.type": "org.apache.kafka.connect.transforms.RegexRouter",
+        "transforms.rename_topic.regex": "(.*)\\.(.*)\\.(.*)",
+        "transforms.rename_topic.replacement": "$1_$2_$3",
+        "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+        "transforms.unwrap.drop.tombstones": "false"
+    }
+}
+```
+
+
 drwxrwxr-x  2 anakin anakin 4096  1월  8 09:41 pg01_public_customers-0/
 drwxrwxr-x  2 anakin anakin 4096  1월  8 09:41 pg01_public_order_items-
 drwxrwxr-x  2 anakin anakin 4096  1월  8 09:41 pg01_public_orders-0/
