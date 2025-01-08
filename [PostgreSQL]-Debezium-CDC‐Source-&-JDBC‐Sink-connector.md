@@ -2,6 +2,7 @@
 
 ## <CDC-Source Connector>
 ### 1. postgresql_cdc_source_oc.json
+   - 목록에 나열한 테이블만 캡쳐하기.
 ```
 {
     "name": "postgresql_cdc_source_oc",
@@ -24,8 +25,6 @@
         "database.history.kafka.bootstrap.servers": "localhost:9092",
         "database.history.kafka.topic": "schema-changes.postgresql.oc",
 
-        "database.allowPublicKeyRetrieval": "true",
-
         "time.precision.mode": "connect",
         "database.connectionTimeZone": "UTC",
 
@@ -45,10 +44,11 @@
 ```
 
 
-### 1. postgresql_cdc_source_oc_all_tables.json
+### 2. postgresql_cdc_source_oc_all_tables.json
+    - 전체 테이블 캡쳐하기.
 ```
 {
-    "name": "postgresql_cdc_source_oc",
+    "name": "postgresql_cdc_source_oc_all_tables",
     "config": {
         "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
         "tasks.max": "1",
@@ -56,25 +56,17 @@
         "database.port": "5432",
         "database.user": "connect_dev",
         "database.password": "connect_dev",
-
         "database.dbname": "oc",
-        "database.server.name": "pg02",
 
+        "database.server.name": "pg01",
         "plugin.name": "pgoutput",
-        "slot.name": "debezium_01",
-        "publication.name": "pub_filtered",
-        "publication.autocreate.mode": "all_tables", 
+        "slot.name": "debezium_slot",
+        "publication.name": "pub_schema",
+        "publication.autocreate.mode": "filtered", 
 
         "schema.include_list": "public",
-        "table.include.list": "public.customerspublic.orders",
-        "database.history.kafka.bootstrap.servers": "localhost:9092",
-        "database.history.kafka.topic": "schema-changes.postgresql.oc",
-
-        "database.allowPublicKeyRetrieval": "true",
-
         "time.precision.mode": "connect",
         "database.connectionTimeZone": "UTC",
-
         "key.converter": "io.confluent.connect.avro.AvroConverter",
         "value.converter": "io.confluent.connect.avro.AvroConverter",
         "key.converter.schema.registry.url": "http://localhost:8081",
